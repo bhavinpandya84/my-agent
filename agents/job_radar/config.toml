@@ -1,0 +1,47 @@
+# Job Radar settings. Tune these freely; no code changes needed.
+# Keep personal details (phone, email, resume text) OUT of this file if the repo is public.
+
+[profile]
+target_titles = [
+  "azure cloud architect", "azure solutions architect", "azure solution architect",
+  "azure integration architect", "cloud architect", "solutions architect",
+  "solution architect", "integration architect", "platform architect",
+  "devops architect", "kubernetes architect", "azure ai architect",
+  "principal architect", "enterprise architect", "cloud consultant",
+]
+# the job TITLE must contain one of these (keeps junior/engineer roles out)
+title_must_contain_any = ["architect", "principal", "lead", "consultant", "head of"]
+must_have = [
+  "azure", "terraform", "aks", "kubernetes", "azure devops", "api management",
+  "logic apps", "service bus", "azure functions",
+]
+bonus = [
+  "azure ai", "ai foundry", "openai", "zero trust", "entra", "key vault",
+  "event-driven", "event grid", "microservices", ".net", "c#", "arm template",
+  "bicep", "landing zone", "integration services",
+]
+exclude_title = [
+  "junior", "intern", "graduate", "trainee", "werkstudent", "working student",
+  "helpdesk", "support engineer",
+]
+
+[regions]
+# EU/UK jobs need a sponsorship signal to rank high
+needs_sponsorship_regions = ["EU", "UK"]
+# jobs that say "no sponsorship" are dropped in these regions
+sponsorship_matters_regions = ["EU", "UK", "US", "AU"]
+# Adzuna country codes treated as "Europe"
+eu_country_codes = ["PL", "DE", "NL", "FR", "ES", "IT", "AT", "BE", "CH"]
+
+[sources]
+arbeitnow_pages = 3
+adzuna_countries = ["us", "au", "gb", "de", "nl", "pl", "fr"]
+adzuna_queries = ["azure architect", "azure integration architect", "cloud architect azure"]
+adzuna_pages = 1
+adzuna_max_days_old = 3
+remotive_searches = ["azure"]   # Remotive asks for only a few calls a day
+
+[scoring]
+min_score = 35            # US / AU / remote / sponsorship-signalled jobs
+min_score_unclear = 55    # Europe/UK jobs with no sponsorship signal must score higher
+max_per_section = 15
